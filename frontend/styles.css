@@ -1,0 +1,1460 @@
+:root {
+  --ink: #192033;
+  --muted: #667085;
+  --line: #dfe3eb;
+
+  --blue: #1267cf;
+  --blue-soft: #eaf3ff;
+
+  --surface: #ffffff;
+  --bg: #f8fafc;
+
+  --green: #197a46;
+  --green-soft: #dcfce8;
+
+  --danger: #b42318;
+  --danger-soft: #fee4e2;
+
+  --orange: #b54708;
+  --orange-soft: #fff3e0;
+
+  --shadow: 0 4px 14px rgba(25, 32, 51, 0.06);
+}
+
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 270px;
+
+  background: #ffffff;
+  border-right: 1px solid var(--line);
+
+  padding: 30px 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  z-index: 3;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+
+  color: inherit;
+  text-decoration: none;
+
+  margin: 0 10px 54px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 11px;
+
+  background: #16213a;
+  color: #ffffff;
+
+  font-size: 24px;
+}
+
+.brand strong {
+  font-size: 25px;
+  line-height: 1.08;
+}
+
+.brand small {
+  display: block;
+
+  color: var(--muted);
+  font-size: 13px;
+
+  margin-top: 5px;
+}
+
+.nav-list {
+  display: grid;
+  gap: 8px;
+}
+
+.nav-link {
+  border: 0;
+  background: transparent;
+
+  color: #505866;
+
+  padding: 14px 16px;
+
+  text-align: left;
+
+  border-radius: 9px;
+
+  font-weight: 600;
+  font-size: 15px;
+
+  cursor: pointer;
+
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.nav-link span {
+  font-size: 21px;
+  width: 20px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: #f2f6fc;
+  color: var(--blue);
+}
+
+.nav-link.active {
+  box-shadow: inset -4px 0 var(--blue);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status-dot {
+  color: #16a34a;
+}
+
+
+/* =========================
+   APP
+========================= */
+
+.app-shell {
+  margin-left: 270px;
+  min-height: 100vh;
+}
+
+.topbar {
+  height: 86px;
+
+  padding: 0 52px;
+
+  border-bottom: 1px solid var(--line);
+
+  background: #ffffff;
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  position: sticky;
+  top: 0;
+
+  z-index: 2;
+}
+
+.search {
+  height: 43px;
+  max-width: 480px;
+  width: 100%;
+
+  display: flex;
+  gap: 10px;
+  align-items: center;
+
+  padding: 0 14px;
+
+  border-radius: 9px;
+
+  background: #f3f4f6;
+
+  color: #667085;
+}
+
+.search span {
+  font-size: 24px;
+}
+
+.search input {
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+
+  width: 100%;
+}
+
+.icon-button,
+.avatar,
+.menu-button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.icon-button {
+  margin-left: auto;
+  font-size: 22px;
+}
+
+.avatar {
+  background: #16213a;
+  color: #ffffff;
+
+  border-radius: 50%;
+
+  width: 38px;
+  height: 38px;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.menu-button,
+.mobile-brand {
+  display: none;
+}
+
+
+/* =========================
+   PAGES
+========================= */
+
+.page {
+  display: none;
+
+  padding: 48px 56px;
+
+  max-width: 1600px;
+
+  margin: auto;
+}
+
+.page.active {
+  display: block;
+}
+
+.page-heading {
+  margin-bottom: 34px;
+}
+
+.eyebrow {
+  font-size: 12px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.1em;
+
+  font-weight: 700;
+
+  color: var(--blue);
+
+  margin: 0 0 8px;
+}
+
+.page-heading h1 {
+  font-size: 35px;
+
+  line-height: 1.1;
+
+  margin: 0 0 9px;
+
+  letter-spacing: -0.035em;
+}
+
+.page-heading > p:last-child {
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 17px;
+}
+
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.overview-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr 280px;
+
+  gap: 22px;
+}
+
+.feature-card,
+.system-card,
+.quick-actions,
+.form-card,
+.result-card,
+.settings-card {
+  background: var(--surface);
+
+  border: 1px solid var(--line);
+
+  border-radius: 13px;
+
+  box-shadow: 0 2px 6px rgba(25, 32, 51, 0.04);
+}
+
+.feature-card {
+  padding: 25px;
+
+  border-left: 5px solid var(--blue);
+
+  min-height: 246px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.card-title h2,
+.system-card h2,
+.quick-actions h2,
+.settings-card h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.card-title p {
+  margin: 4px 0;
+
+  color: var(--muted);
+
+  font-size: 13px;
+}
+
+.card-icon {
+  color: var(--blue);
+
+  font-size: 28px;
+}
+
+.ready {
+  margin-left: auto;
+
+  background: var(--green-soft);
+  color: var(--green);
+
+  padding: 6px 9px;
+
+  border-radius: 7px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.feature-card > p {
+  color: var(--muted);
+
+  line-height: 1.55;
+
+  margin: 19px 0;
+}
+
+.primary-button {
+  background: var(--blue);
+
+  color: #ffffff;
+
+  border: 0;
+
+  border-radius: 8px;
+
+  padding: 11px 17px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+
+.primary-button:hover {
+  background: #0756b3;
+
+  transform: translateY(-1px);
+}
+
+.feature-card .primary-button {
+  margin-top: auto;
+
+  align-self: flex-start;
+}
+
+.system-card {
+  padding: 25px;
+}
+
+.system-card h2 {
+  margin-bottom: 16px;
+}
+
+.system-card div {
+  padding: 16px 0;
+
+  border-top: 1px solid var(--line);
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+
+  font-size: 13px;
+}
+
+.system-card b {
+  color: var(--green);
+
+  font-size: 13px;
+}
+
+.system-card i {
+  width: 7px;
+  height: 7px;
+
+  background: #22c55e;
+
+  border-radius: 50%;
+
+  display: inline-block;
+
+  margin-right: 5px;
+}
+
+.quick-actions {
+  margin-top: 22px;
+
+  padding: 25px;
+}
+
+.quick-actions > div {
+  display: flex;
+
+  gap: 13px;
+
+  margin-top: 19px;
+}
+
+.quick-actions button {
+  background: #ffffff;
+
+  border: 1px solid var(--line);
+
+  border-radius: 8px;
+
+  padding: 12px 15px;
+
+  cursor: pointer;
+
+  font-weight: 600;
+}
+
+.quick-actions button:hover {
+  border-color: var(--blue);
+
+  color: var(--blue);
+}
+
+
+/* =========================
+   WORKSPACE
+========================= */
+
+.workspace-grid {
+  display: grid;
+
+  /*
+     Give the result card more space.
+     This prevents the Risk Analysis cards
+     from becoming too narrow.
+  */
+
+  grid-template-columns:
+    minmax(0, 1.55fr)
+    minmax(430px, 0.95fr);
+
+  gap: 28px;
+
+  align-items: start;
+}
+
+.form-card {
+  padding: 30px;
+}
+
+.form-card fieldset {
+  border: 0;
+
+  border-bottom: 1px solid var(--line);
+
+  padding: 0 0 25px;
+
+  margin: 0 0 25px;
+}
+
+.form-card legend {
+  font-size: 20px;
+
+  font-weight: 700;
+
+  padding: 0 0 20px;
+}
+
+.form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 18px 26px;
+}
+
+.form-grid label {
+  display: grid;
+
+  gap: 8px;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.04em;
+
+  color: #5f6673;
+}
+
+.form-grid input,
+.form-grid select {
+  width: 100%;
+
+  height: 44px;
+
+  border: 1px solid #cdd3df;
+
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  padding: 0 12px;
+
+  color: var(--ink);
+
+  outline-color: var(--blue);
+
+  font-size: 15px;
+
+  text-transform: none;
+
+  letter-spacing: 0;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.submit-button {
+  float: right;
+}
+
+
+/* ==================================================
+   RESULT CARD
+================================================== */
+
+.result-card {
+  min-height: 320px;
+
+  padding: 32px;
+
+  text-align: center;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  width: 100%;
+}
+
+.result-card h2 {
+  font-size: 25px;
+
+  margin: 10px 0;
+}
+
+.result-card > p {
+  line-height: 1.55;
+
+  color: var(--muted);
+
+  margin: 0;
+}
+
+.result-icon {
+  height: 65px;
+  width: 65px;
+
+  border-radius: 50%;
+
+  display: grid;
+
+  place-items: center;
+
+  background: #f4f5f7;
+
+  color: #4d5563;
+
+  font-size: 31px;
+
+  font-weight: 700;
+}
+
+.result-card.approved .result-icon,
+.result-card.safe .result-icon {
+  background: var(--green-soft);
+
+  color: var(--green);
+}
+
+.result-card.declined .result-icon,
+.result-card.alert .result-icon {
+  background: var(--danger-soft);
+
+  color: var(--danger);
+}
+
+.decision {
+  font-size: 30px !important;
+}
+
+.confidence {
+  background: #f1f5f9;
+
+  border-radius: 8px;
+
+  padding: 10px 16px;
+
+  margin: 14px 0 0 !important;
+
+  font-size: 13px;
+
+  color: var(--ink) !important;
+}
+
+
+/* ==================================================
+   PROFESSIONAL RISK ANALYSIS
+================================================== */
+
+.risk-section {
+  width: 100%;
+
+  margin-top: 28px;
+
+  /*
+     Increased padding so the block itself
+     looks larger and more spacious.
+  */
+
+  padding: 28px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 16px;
+
+  text-align: left;
+
+  display: grid;
+
+  /*
+     Two equal columns.
+     Each card gets enough width.
+  */
+
+  grid-template-columns:
+    repeat(2, minmax(190px, 1fr));
+
+  gap: 18px;
+
+  box-shadow:
+    0 4px 15px rgba(15, 23, 42, 0.05);
+
+  overflow: visible;
+}
+
+
+/* ==================================================
+   RISK ANALYSIS TITLE
+================================================== */
+
+.risk-section > .eyebrow {
+  grid-column: 1 / -1;
+
+  margin: 0;
+
+  padding-bottom: 14px;
+
+  border-bottom: 1px solid #e2e8f0;
+
+  color: #1267cf;
+
+  font-size: 11px;
+
+  letter-spacing: 0.12em;
+}
+
+
+/* ==================================================
+   RISK ITEMS
+================================================== */
+
+.risk-item {
+  position: relative;
+
+  min-height: 190px;
+
+  padding: 22px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 14px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 11px;
+
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.04);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  /*
+     Prevent content from being cut.
+  */
+
+  overflow: visible;
+
+  min-width: 0;
+}
+
+.risk-item:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 7px 18px rgba(15, 23, 42, 0.08);
+}
+
+
+/* ==================================================
+   TOP ACCENT
+================================================== */
+
+.risk-item::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  top: 0;
+
+  height: 3px;
+
+  background: #1267cf;
+
+  border-radius: 14px 14px 0 0;
+}
+
+
+/* ==================================================
+   RISK CARD TITLE
+================================================== */
+
+.risk-item strong {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  font-size: 16px;
+
+  color: #192033;
+
+  line-height: 1.3;
+
+  margin-top: 3px;
+
+  min-width: 0;
+
+  overflow-wrap: break-word;
+}
+
+
+/* ==================================================
+   ICONS
+================================================== */
+
+.risk-item strong::before {
+  display: grid;
+
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  border-radius: 9px;
+
+  font-size: 15px;
+
+  font-weight: 700;
+}
+
+
+/* Amount */
+
+.risk-item:first-of-type strong::before {
+  content: "$";
+
+  background: #eaf3ff;
+
+  color: #1267cf;
+}
+
+
+/* Time */
+
+.risk-item:last-of-type strong::before {
+  content: "◷";
+
+  background: #fff3e0;
+
+  color: #b54708;
+}
+
+
+/* ==================================================
+   RISK VALUES
+================================================== */
+
+.risk-item span {
+  display: block;
+
+  font-size: 14px;
+
+  color: #667085;
+
+  line-height: 1.5;
+
+  overflow-wrap: break-word;
+}
+
+
+/* Risk Level */
+
+.risk-item span:nth-of-type(1) {
+  margin-top: 4px;
+
+  font-weight: 600;
+}
+
+
+/* ==================================================
+   RISK RATIO
+================================================== */
+
+.risk-item span:last-child {
+  display: inline-flex;
+
+  align-items: center;
+
+  align-self: flex-start;
+
+  margin-top: auto;
+
+  padding: 8px 11px;
+
+  background: #f1f5f9;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 8px;
+
+  color: #192033;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  max-width: 100%;
+
+  overflow-wrap: break-word;
+}
+
+
+/* ==================================================
+   SETTINGS
+================================================== */
+
+.settings-layout {
+  display: grid;
+
+  grid-template-columns: 220px minmax(0, 1fr);
+
+  gap: 42px;
+
+  max-width: 1080px;
+}
+
+.settings-nav {
+  display: grid;
+
+  align-content: start;
+
+  gap: 8px;
+}
+
+.settings-nav a {
+  padding: 12px 16px;
+
+  color: var(--muted);
+
+  text-decoration: none;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+.settings-nav a:first-child,
+.settings-nav a:hover {
+  background: var(--blue-soft);
+
+  color: var(--blue);
+}
+
+.settings-content {
+  display: grid;
+
+  gap: 24px;
+}
+
+.settings-card {
+  padding: 30px;
+}
+
+.settings-card > h2 {
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid var(--line);
+
+  margin-bottom: 28px;
+}
+
+.settings-card > p {
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+.theme-options {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 14px;
+}
+
+.theme-choice {
+  min-height: 130px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--line);
+
+  border-radius: 9px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  display: grid;
+
+  place-items: center;
+
+  gap: 8px;
+
+  padding: 15px;
+}
+
+.theme-choice span {
+  font-size: 32px;
+
+  color: var(--blue);
+}
+
+.theme-choice.selected {
+  border: 2px solid var(--blue);
+
+  background: #f8fbff;
+}
+
+.settings-card > .primary-button {
+  display: block;
+
+  margin: 24px 0 0 auto;
+}
+
+.accent-card {
+  border-left: 4px solid var(--blue);
+
+  position: relative;
+}
+
+.accent-card > .ready {
+  position: absolute;
+
+  right: 28px;
+
+  top: 28px;
+}
+
+.model-grid {
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap: 18px;
+}
+
+.model-grid div {
+  border: 1px solid var(--line);
+
+  background: #f9fafb;
+
+  border-radius: 9px;
+
+  padding: 17px;
+}
+
+.model-grid small,
+.model-grid b {
+  display: block;
+}
+
+.model-grid small {
+  color: var(--muted);
+
+  margin-bottom: 8px;
+}
+
+.model-grid b {
+  color: var(--blue);
+
+  font-size: 14px;
+}
+
+.about {
+  text-align: center;
+
+  padding: 48px 30px;
+}
+
+.about .brand-mark {
+  margin: auto auto 15px;
+}
+
+.about h2 {
+  border: 0;
+
+  padding: 0;
+
+  margin: 0;
+}
+
+.about p {
+  margin: 8px 0;
+
+  color: var(--muted);
+
+  font-weight: 400;
+}
+
+.about small {
+  color: #9aa1ad;
+}
+
+.about footer {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 25px;
+
+  margin-top: 32px;
+}
+
+.about a {
+  color: var(--blue);
+
+  font-size: 13px;
+
+  text-decoration: none;
+}
+
+
+/* =========================
+   TOAST
+========================= */
+
+.toast {
+  position: fixed;
+
+  right: 25px;
+  bottom: 25px;
+
+  background: #17243f;
+
+  color: #ffffff;
+
+  padding: 13px 17px;
+
+  border-radius: 8px;
+
+  opacity: 0;
+
+  transform: translateY(15px);
+
+  pointer-events: none;
+
+  transition: 0.2s;
+
+  z-index: 9;
+}
+
+.toast.visible {
+  opacity: 1;
+
+  transform: none;
+}
+
+
+/* =========================
+   DARK MODE
+========================= */
+
+body.dark {
+  --ink: #f3f4f6;
+
+  --muted: #a6afbd;
+
+  --line: #384152;
+
+  --surface: #192033;
+
+  --bg: #111827;
+
+  --blue-soft: #1f385c;
+}
+
+body.dark .sidebar,
+body.dark .topbar,
+body.dark .quick-actions button,
+body.dark .form-grid input,
+body.dark .form-grid select,
+body.dark .theme-choice {
+  background: #192033;
+
+  color: var(--ink);
+}
+
+body.dark .theme-choice.selected {
+  background: #203453;
+}
+
+
+/* =========================
+   DARK MODE - RISK
+========================= */
+
+body.dark .risk-section {
+  background: #151c2b;
+
+  border-color: #384152;
+}
+
+body.dark .risk-section > .eyebrow {
+  border-color: #384152;
+}
+
+body.dark .risk-item {
+  background: #192033;
+
+  border-color: #384152;
+}
+
+body.dark .risk-item strong {
+  color: #f3f4f6;
+}
+
+body.dark .risk-item span {
+  color: #a6afbd;
+}
+
+body.dark .risk-item span:last-child {
+  background: #202a3d;
+
+  border-color: #384152;
+
+  color: #f3f4f6;
+}
+
+body.dark .risk-item strong::before {
+  background: #203453;
+}
+
+
+/* =========================
+   RESPONSIVE - 1050px
+========================= */
+
+@media (max-width: 1050px) {
+
+  .overview-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .system-card {
+    grid-column: 1 / -1;
+  }
+
+  /*
+     At smaller screens,
+     put the result under the form.
+  */
+
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-card {
+    min-height: 220px;
+  }
+}
+
+
+/* =========================
+   TABLET / MOBILE
+========================= */
+
+@media (max-width: 760px) {
+
+  .sidebar {
+    transform: translateX(-100%);
+
+    transition: transform 0.2s;
+  }
+
+  .sidebar.open {
+    transform: none;
+  }
+
+  .app-shell {
+    margin-left: 0;
+  }
+
+  .topbar {
+    height: 65px;
+
+    padding: 0 20px;
+  }
+
+  .menu-button,
+  .mobile-brand {
+    display: block;
+  }
+
+  .mobile-brand {
+    font-weight: 700;
+  }
+
+  .search {
+    margin-left: auto;
+
+    max-width: 250px;
+  }
+
+  .page {
+    padding: 32px 20px;
+  }
+
+  .page-heading h1 {
+    font-size: 29px;
+  }
+
+  .overview-grid,
+  .form-grid,
+  .theme-options,
+  .settings-layout,
+  .model-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-actions > div {
+    flex-direction: column;
+  }
+
+  .settings-nav {
+    display: flex;
+
+    overflow: auto;
+  }
+
+  .settings-nav a {
+    white-space: nowrap;
+  }
+
+  .accent-card > .ready {
+    position: static;
+
+    display: inline-block;
+
+    margin-bottom: 14px;
+  }
+
+  .form-card {
+    padding: 22px;
+  }
+
+  .submit-button {
+    float: none;
+
+    width: 100%;
+  }
+
+  .about footer {
+    flex-wrap: wrap;
+
+    gap: 13px;
+  }
+
+
+  /* Risk Analysis */
+
+  .risk-section {
+    grid-template-columns: 1fr;
+
+    padding: 18px;
+  }
+
+  .risk-section > .eyebrow {
+    grid-column: auto;
+  }
+
+  .risk-item {
+    min-height: 160px;
+
+    padding: 20px;
+  }
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 460px) {
+
+  .search {
+    display: none;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .system-card {
+    grid-column: auto;
+  }
+
+  .result-card {
+    padding: 28px 18px;
+  }
+
+  .risk-section {
+    padding: 15px;
+  }
+
+  .risk-item {
+    padding: 18px;
+  }
+}
